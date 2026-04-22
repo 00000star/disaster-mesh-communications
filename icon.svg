@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Disaster Mesh Communications icon</title>
+  <rect width="128" height="128" rx="18" fill="#162421"/>
+  <path d="M28 84h72M36 68h56M44 52h40" stroke="#f5f4ed" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="64" cy="32" r="10" fill="#d69a38"/>
+  <path d="M32 96 64 34l32 62" fill="none" stroke="#6fb397" stroke-width="8" stroke-linejoin="round"/>
+</svg>

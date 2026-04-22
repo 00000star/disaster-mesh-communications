@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Offline-first community coordination tool for disasters, outages, supply needs, tasks, radio plans, and handoff notes."
+    />
+    <meta name="theme-color" content="#162421" />
+    <title>Disaster Mesh Communications</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to dashboard</a>
+
+    <header class="app-header">
+      <div class="brand-block">
+        <span class="brand-mark" aria-hidden="true">DM</span>
+        <div>
+          <h1>Disaster Mesh Communications</h1>
+          <p>Local-first incident coordination for outages and community emergencies.</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-button" type="button" id="print-button" title="Print handoff" aria-label="Print handoff">
+          <span aria-hidden="true">Print</span>
+        </button>
+        <button class="button secondary" type="button" id="export-button">Export JSON</button>
+        <label class="button secondary file-button">
+          Import JSON
+          <input id="import-file" type="file" accept="application/json,.json" />
+        </label>
+      </div>
+    </header>
+
+    <main id="main" class="app-shell">
+      <section class="status-strip" aria-label="Incident overview">
+        <form class="incident-card" id="incident-form">
+          <div>
+            <label for="incident-name">Incident</label>
+            <input id="incident-name" name="name" autocomplete="off" />
+          </div>
+          <div>
+            <label for="incident-area">Area</label>
+            <input id="incident-area" name="area" autocomplete="off" />
+          </div>
+          <div>
+            <label for="incident-period">Operating period</label>
+            <input id="incident-period" name="period" autocomplete="off" />
+          </div>
+          <div>
+            <label for="incident-status">Status</label>
+            <select id="incident-status" name="status">
+              <option>Monitoring</option>
+              <option>Active response</option>
+              <option>Stabilizing</option>
+              <option>Stand down</option>
+            </select>
+          </div>
+          <button class="button primary" type="submit">Save Incident</button>
+        </form>
+
+        <aside class="safety-card">
+          <strong>Safety limits</strong>
+          <p>
+            This tool does not contact emergency services or guarantee rescue. Keep sensitive personal data minimal and
+            re-check stale information before acting.
+          </p>
+        </aside>
+      </section>
+
+      <nav class="tabs" aria-label="Workspace sections">
+        <button class="tab active" type="button" data-view="dashboard">Dashboard</button>
+        <button class="tab" type="button" data-view="people">People</button>
+        <button class="tab" type="button" data-view="supplies">Supplies</button>
+        <button class="tab" type="button" data-view="tasks">Tasks</button>
+        <button class="tab" type="button" data-view="radio">Radio</button>
+        <button class="tab" type="button" data-view="notes">Map Notes</button>
+      </nav>
+
+      <section class="view active" id="dashboard-view" aria-labelledby="dashboard-title">
+        <div class="section-heading">
+          <p class="eyebrow">Live handoff</p>
+          <h2 id="dashboard-title">What coordinators need to know now.</h2>
+        </div>
+        <div class="dashboard-grid">
+          <article class="metric-panel">
+            <span id="people-count">0</span>
+            <strong>People / households</strong>
+            <p id="priority-people">No priority needs recorded.</p>
+          </article>
+          <article class="metric-panel">
+            <span id="open-supplies-count">0</span>
+            <strong>Open supply needs</strong>
+            <p id="critical-supplies">No critical supply needs recorded.</p>
+          </article>
+          <article class="metric-panel">
+            <span id="open-tasks-count">0</span>
+            <strong>Open tasks</strong>
+            <p id="stale-tasks">No stale tasks detected.</p>
+          </article>
+          <article class="metric-panel">
+            <span id="radio-count">0</span>
+            <strong>Radio channels</strong>
+            <p id="primary-radio">No radio plan recorded.</p>
+          </article>
+        </div>
+
+        <div class="handoff-grid">
+          <article>
+            <h3>Urgent Tasks</h3>
+            <div class="compact-list" id="urgent-task-list"></div>
+          </article>
+          <article>
+            <h3>Supply Priorities</h3>
+            <div class="compact-list" id="supply-priority-list"></div>
+          </article>
+          <article>
+            <h3>Recent Map Notes</h3>
+            <div class="compact-list" id="recent-note-list"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="people-view" aria-labelledby="people-title">
+        <div class="section-heading">
+          <p class="eyebrow">Registry</p>
+          <h2 id="people-title">People and households</h2>
+        </div>
+        <form class="entry-form" id="people-form">
+          <input name="name" placeholder="Name or household label" required />
+          <input name="location" placeholder="Area or safe meeting point" />
+          <select name="priority">
+            <option>Standard</option>
+            <option>High</option>
+            <option>Urgent</option>
+          </select>
+          <input name="needs" placeholder="Needs, access notes, pets, mobility, medication" />
+          <button class="button primary" type="submit">Add</button>
+        </form>
+        <div class="item-grid" id="people-list"></div>
+      </section>
+
+      <section class="view" id="supplies-view" aria-labelledby="supplies-title">
+        <div class="section-heading">
+          <p class="eyebrow">Requests and offers</p>
+          <h2 id="supplies-title">Supplies</h2>
+        </div>
+        <form class="entry-form" id="supplies-form">
+          <select name="type">
+            <option>Request</option>
+            <option>Offer</option>
+          </select>
+          <input name="item" placeholder="Water, food, fuel, blankets, charger" required />
+          <input name="quantity" placeholder="Quantity" />
+          <select name="urgency">
+            <option>Routine</option>
+            <option>High</option>
+            <option>Critical</option>
+          </select>
+          <input name="location" placeholder="Location or pickup point" />
+          <button class="button primary" type="submit">Add</button>
+        </form>
+        <div class="item-grid" id="supplies-list"></div>
+      </section>
+
+      <section class="view" id="tasks-view" aria-labelledby="tasks-title">
+        <div class="section-heading">
+          <p class="eyebrow">Operations</p>
+          <h2 id="tasks-title">Task board</h2>
+        </div>
+        <form class="entry-form" id="tasks-form">
+          <input name="title" placeholder="Task" required />
+          <input name="owner" placeholder="Owner or team" />
+          <select name="priority">
+            <option>Routine</option>
+            <option>High</option>
+            <option>Critical</option>
+          </select>
+          <select name="status">
+            <option>Open</option>
+            <option>In progress</option>
+            <option>Blocked</option>
+            <option>Done</option>
+          </select>
+          <button class="button primary" type="submit">Add</button>
+        </form>
+        <div class="item-grid" id="tasks-list"></div>
+      </section>
+
+      <section class="view" id="radio-view" aria-labelledby="radio-title">
+        <div class="section-heading">
+          <p class="eyebrow">Communications</p>
+          <h2 id="radio-title">Radio and message plan</h2>
+        </div>
+        <form class="entry-form" id="radio-form">
+          <input name="channel" placeholder="Channel or frequency" required />
+          <input name="purpose" placeholder="Purpose" />
+          <input name="checkin" placeholder="Check-in time" />
+          <input name="notes" placeholder="Call signs, relay notes, limits" />
+          <button class="button primary" type="submit">Add</button>
+        </form>
+        <div class="item-grid" id="radio-list"></div>
+      </section>
+
+      <section class="view" id="notes-view" aria-labelledby="notes-title">
+        <div class="section-heading">
+          <p class="eyebrow">Local map notebook</p>
+          <h2 id="notes-title">Hazards, routes, shelters, and water points</h2>
+        </div>
+        <form class="entry-form" id="notes-form">
+          <select name="type">
+            <option>Hazard</option>
+            <option>Route</option>
+            <option>Shelter</option>
+            <option>Water</option>
+            <option>Supply point</option>
+          </select>
+          <input name="place" placeholder="Place or landmark" required />
+          <input name="detail" placeholder="Observed facts and access notes" />
+          <select name="confidence">
+            <option>Unverified</option>
+            <option>Seen by team</option>
+            <option>Confirmed twice</option>
+          </select>
+          <button class="button primary" type="submit">Add</button>
+        </form>
+        <div class="map-board" id="notes-list"></div>
+      </section>
+    </main>
+
+    <template id="item-template">
+      <article class="data-card">
+        <div class="card-header">
+          <span class="pill"></span>
+          <button type="button" class="delete-button">Remove</button>
+        </div>
+        <h3></h3>
+        <dl></dl>
+        <p class="timestamp"></p>
+      </article>
+    </template>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

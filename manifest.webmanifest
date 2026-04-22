@@ -1,0 +1,17 @@
+{
+  "name": "Disaster Mesh Communications",
+  "short_name": "Disaster Mesh",
+  "description": "Offline-first community coordination for outages and local emergencies.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f5f4ed",
+  "theme_color": "#162421",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

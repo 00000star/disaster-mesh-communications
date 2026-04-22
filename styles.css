@@ -1,0 +1,530 @@
+:root {
+  color-scheme: light;
+  --ink: #17211f;
+  --muted: #60716c;
+  --bg: #f5f4ed;
+  --panel: #ffffff;
+  --line: #d7ddd6;
+  --green: #2e6f5f;
+  --green-dark: #162421;
+  --gold: #a66f22;
+  --red: #9e3c31;
+  --blue: #38698a;
+  --shadow: 0 18px 50px rgba(32, 44, 40, 0.12);
+  --radius: 8px;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  background:
+    linear-gradient(90deg, rgba(46, 111, 95, 0.08), transparent 30%),
+    var(--bg);
+  color: var(--ink);
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button,
+label.button {
+  min-height: 2.75rem;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 10;
+  background: var(--green-dark);
+  color: #fff;
+  padding: 0.7rem 1rem;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+  padding: 1rem clamp(1rem, 3vw, 2rem);
+  border-bottom: 1px solid var(--line);
+  background: rgba(245, 244, 237, 0.94);
+  backdrop-filter: blur(14px);
+}
+
+.brand-block {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.brand-mark {
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  place-items: center;
+  border-radius: var(--radius);
+  background: var(--green-dark);
+  color: #fff;
+  font-weight: 900;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 0.1rem;
+  font-size: clamp(1.15rem, 2vw, 1.55rem);
+}
+
+.brand-block p,
+.section-heading p,
+.data-card dl,
+.metric-panel p,
+.safety-card p {
+  color: var(--muted);
+}
+
+.brand-block p {
+  margin-bottom: 0;
+  font-size: 0.92rem;
+}
+
+.header-actions,
+.tabs,
+.card-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+}
+
+.button,
+.icon-button,
+.tab,
+.delete-button {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--ink);
+  cursor: pointer;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.button,
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.72rem 0.95rem;
+}
+
+.button.primary {
+  border-color: var(--green);
+  background: var(--green);
+  color: #fff;
+}
+
+.button.secondary,
+.icon-button {
+  background: #eef2ec;
+}
+
+.file-button {
+  position: relative;
+  overflow: hidden;
+}
+
+.file-button input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.app-shell {
+  width: min(1440px, 100%);
+  margin: 0 auto;
+  padding: 1rem clamp(1rem, 3vw, 2rem) 3rem;
+}
+
+.status-strip {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(18rem, 0.35fr);
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.incident-card,
+.safety-card,
+.metric-panel,
+.handoff-grid article,
+.data-card,
+.map-note {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: var(--shadow);
+}
+
+.incident-card {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+  gap: 0.8rem;
+  align-items: end;
+  padding: 1rem;
+}
+
+.incident-card label,
+.entry-form label {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+input,
+select {
+  width: 100%;
+  min-height: 2.75rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fbfcf8;
+  color: var(--ink);
+  padding: 0.7rem 0.75rem;
+}
+
+.safety-card {
+  padding: 1rem;
+  border-color: rgba(158, 60, 49, 0.35);
+}
+
+.safety-card strong {
+  color: var(--red);
+}
+
+.tabs {
+  position: sticky;
+  top: 5.2rem;
+  z-index: 4;
+  margin: 1rem 0;
+  padding: 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgba(245, 244, 237, 0.94);
+  backdrop-filter: blur(10px);
+}
+
+.tab {
+  padding: 0.7rem 0.85rem;
+}
+
+.tab.active {
+  border-color: var(--green);
+  background: var(--green-dark);
+  color: #fff;
+}
+
+.view {
+  display: none;
+}
+
+.view.active {
+  display: block;
+}
+
+.section-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 0.6fr) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: end;
+  margin: 1.5rem 0 1rem;
+}
+
+.section-heading h2 {
+  margin-bottom: 0;
+  font-size: clamp(1.45rem, 3vw, 2.3rem);
+}
+
+.eyebrow {
+  color: var(--green);
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.dashboard-grid,
+.handoff-grid,
+.item-grid,
+.map-board {
+  display: grid;
+  gap: 1rem;
+}
+
+.dashboard-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.metric-panel {
+  min-height: 10rem;
+  padding: 1rem;
+}
+
+.metric-panel span {
+  display: block;
+  color: var(--green);
+  font-size: 2.5rem;
+  font-weight: 950;
+}
+
+.metric-panel strong {
+  display: block;
+  margin: 0.25rem 0 0.65rem;
+}
+
+.handoff-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 1rem;
+}
+
+.handoff-grid article {
+  min-height: 15rem;
+  padding: 1rem;
+}
+
+.compact-list {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.compact-item {
+  border-left: 4px solid var(--green);
+  background: #f7f8f3;
+  padding: 0.75rem;
+}
+
+.compact-item strong {
+  display: block;
+}
+
+.compact-item span {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.entry-form {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+  gap: 0.75rem;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.item-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.data-card,
+.map-note {
+  min-height: 12rem;
+  padding: 1rem;
+}
+
+.card-header {
+  justify-content: space-between;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.7rem;
+  border-radius: 999px;
+  background: rgba(46, 111, 95, 0.1);
+  color: var(--green);
+  padding: 0.3rem 0.7rem;
+  font-size: 0.78rem;
+  font-weight: 900;
+}
+
+.pill.critical,
+.pill.urgent,
+.pill.blocked {
+  background: rgba(158, 60, 49, 0.1);
+  color: var(--red);
+}
+
+.pill.high {
+  background: rgba(166, 111, 34, 0.13);
+  color: var(--gold);
+}
+
+.delete-button {
+  min-height: 2rem;
+  padding: 0.35rem 0.65rem;
+  color: var(--red);
+}
+
+.data-card h3,
+.map-note h3 {
+  margin: 0.8rem 0 0.6rem;
+}
+
+.data-card dl {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+}
+
+.data-card div,
+.map-note p {
+  line-height: 1.5;
+}
+
+.data-card dt {
+  color: var(--ink);
+  font-weight: 900;
+}
+
+.data-card dd {
+  margin: 0;
+}
+
+.timestamp {
+  margin: 0.85rem 0 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.map-board {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.map-note {
+  position: relative;
+  overflow: hidden;
+}
+
+.map-note::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(46, 111, 95, 0.08) 1px, transparent 1px),
+    linear-gradient(rgba(46, 111, 95, 0.08) 1px, transparent 1px);
+  background-size: 22px 22px;
+  pointer-events: none;
+}
+
+.map-note > * {
+  position: relative;
+}
+
+.empty-state {
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+  color: var(--muted);
+  padding: 1rem;
+}
+
+@media (max-width: 1100px) {
+  .app-header,
+  .status-strip,
+  .section-heading {
+    grid-template-columns: 1fr;
+  }
+
+  .app-header {
+    align-items: flex-start;
+  }
+
+  .incident-card,
+  .entry-form,
+  .dashboard-grid,
+  .handoff-grid,
+  .item-grid,
+  .map-board {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .app-header,
+  .brand-block,
+  .header-actions,
+  .tabs {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .incident-card,
+  .entry-form,
+  .dashboard-grid,
+  .handoff-grid,
+  .item-grid,
+  .map-board {
+    grid-template-columns: 1fr;
+  }
+
+  .tabs {
+    position: static;
+  }
+}
+
+@media print {
+  body {
+    background: #fff;
+  }
+
+  .app-header,
+  .tabs,
+  .entry-form,
+  .delete-button,
+  .skip-link {
+    display: none !important;
+  }
+
+  .app-shell {
+    width: 100%;
+    padding: 0;
+  }
+
+  .view {
+    display: block !important;
+    break-inside: avoid;
+  }
+
+  .incident-card,
+  .safety-card,
+  .metric-panel,
+  .handoff-grid article,
+  .data-card,
+  .map-note {
+    box-shadow: none;
+  }
+}
+
